@@ -13,3 +13,5 @@ add_executable(d2p2 day2/part2.cpp)
 add_executable(d3p1 day3/part1.cpp)
 add_executable(d3p2 day3/part2.cpp)
 add_executable(d3simplified day3/simplified.cpp)
+
+add_executable(d4p1 day4/part1.cpp)
