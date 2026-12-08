@@ -52,20 +52,13 @@ void do_op(const std::string& op, std::string& current_num)
     }
 }
 
-std::array<std::array<bool, 10>, 10000> visited {{}};
+std::array<bool, 10000> visited {{}};
 void search(const std::vector<std::string>& ops, int curr_number, int index, long long& total)
 {
     int n {(int)ops.size()};
-    if (visited[curr_number][index]) return;
-    bool ok {true};
-    for (const auto& b:visited[curr_number]) {
-        if (b) {
-            ok = false;
-            break;
-        }
-    }
-    visited[curr_number][index] = true;
-    if (ok) total += curr_number;
+    if (visited[curr_number]) return;
+    visited[curr_number] = true;
+    total += curr_number;
     for (int i{}; i<n; ++i) {
         std::string s {std::to_string(curr_number)};
         do_op(ops[i], s);
